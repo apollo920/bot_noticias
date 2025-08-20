@@ -1,16 +1,18 @@
 from flask import Flask, request, jsonify
 import requests
 from noticias import buscar_tecnologia, buscar_noticias_gerais
+import os
 
-WAHA_URL = "http://localhost:3000/api"
-WAHA_INSTANCE = "default"
+WAHA_URL = os.getenv("WAHA_URL")
+WAHA_INSTANCE = os.getenv("WAHA_INSTANCE")
+DESTINO_CHATID = os.getenv("DESTINO_CHATID")
 
 app = Flask(__name__)
 
-def enviar_whatsapp(chat_id, mensagem):
+def enviar_whatsapp(mensagem):
     """Envia mensagem para contato ou grupo"""
     payload = {
-        "chatId": chat_id,  # já vem com @c.us ou @g.us
+        "chatId": DESTINO_CHATID,  # já vem com @c.us ou @g.us
         "text": mensagem,
         "session": WAHA_INSTANCE
     }
